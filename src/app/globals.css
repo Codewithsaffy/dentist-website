@@ -1,0 +1,392 @@
+@import "tailwindcss";
+
+/* ============================================
+   ORALCARE DESIGN SYSTEM — Tailwind CSS v4
+   Extracted from: https://oralcare.framer.media/
+   ============================================ */
+
+@theme {
+  /* --------------------------------------------------
+     1. COLOR PALETTE
+     -------------------------------------------------- */
+
+  /* Core backgrounds */
+  --color-background: #f5f4f7;
+  --color-background-warm: #f2f2ef;
+  --color-foreground: #0d1b15;
+
+  /* Primary — Vibrant Lime accent */
+  --color-primary: #d1fc71;
+  --color-primary-foreground: #0d1b15;
+
+  /* Secondary — Warm off-white */
+  --color-secondary: #f2f2ef;
+  --color-secondary-foreground: #0d1b15;
+
+  /* Muted — Subtle green-gray */
+  --color-muted: #c9cbc5;
+  --color-muted-foreground: #595e5c;
+
+  /* Accent — Dark forest green panels */
+  --color-accent: #23302a;
+  --color-accent-foreground: #fff;
+
+  /* Card surfaces */
+  --color-card: #fff;
+  --color-card-foreground: #0d1b15;
+
+  /* Borders & focus rings */
+  --color-border: #c9cbc5;
+  --color-ring: #d1fc71;
+  --color-ring-offset: #f5f4f7;
+
+  /* Alpha / overlay tokens */
+  --color-overlay-light: #0d1b1533;
+  --color-overlay-medium: #0d1b1580;
+  --color-overlay-white: #ffffff4d;
+
+  /* --------------------------------------------------
+     2. TYPOGRAPHY SCALE
+     -------------------------------------------------- */
+
+  /* Font size tokens — maps to text-* utilities */
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.75rem;
+  --font-size-4xl: 2.25rem;
+  --font-size-5xl: 3rem;
+  --font-size-6xl: 4rem;
+  --font-size-7xl: 5rem;
+
+  /* Line-height tokens */
+  --line-height-none: 1;
+  --line-height-tight: 1.1;
+  --line-height-snug: 1.2;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.6;
+
+  /* Letter spacing tokens */
+  --letter-spacing-tighter: -0.04em;
+  --letter-spacing-tight: -0.02em;
+  --letter-spacing-normal: 0em;
+  --letter-spacing-wide: 0.05em;
+
+  /* --------------------------------------------------
+     3. SPACING SCALE (section-level)
+     -------------------------------------------------- */
+  --spacing-section-sm: 4rem;
+  --spacing-section-md: 6rem;
+  --spacing-section-lg: 8rem;
+
+  /* --------------------------------------------------
+     4. BORDER RADIUS
+     -------------------------------------------------- */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+  --radius-full: 9999px;
+
+  /* --------------------------------------------------
+     5. CONTAINER WIDTHS
+     -------------------------------------------------- */
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1200px;
+  --container-2xl: 1300px;
+  --container-3xl: 1440px;
+
+  /* --------------------------------------------------
+     6. ANIMATION TOKENS
+     -------------------------------------------------- */
+  --animate-fade-in: fade-in 0.4s ease-out;
+  --animate-fade-out: fade-out 0.3s ease-in;
+  --animate-slide-up: slide-up 0.5s ease-out;
+  --animate-slide-down: slide-down 0.3s ease-in;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+
+  @keyframes slide-up {
+    from {
+      transform: translateY(1.25rem);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-down {
+    from {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateY(1.25rem);
+      opacity: 0;
+    }
+  }
+}
+
+/* Font variables come from next/font — reference them with @theme inline
+   so Tailwind sees them but doesn't output static values */
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-heading: var(--font-heading);
+}
+
+/* ============================================
+   BASE LAYER — Global element styles
+   ============================================ */
+@layer base {
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 7rem;
+  }
+
+  section[id] {
+    scroll-margin-top: 7rem;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-normal);
+  }
+
+  /* Heading hierarchy — Bricolage Grotesque */
+  h1 {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-6xl);
+    font-weight: 500;
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+    color: var(--color-foreground);
+  }
+
+  h2 {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-5xl);
+    font-weight: 500;
+    line-height: var(--line-height-snug);
+    letter-spacing: var(--letter-spacing-tight);
+    color: var(--color-foreground);
+  }
+
+  h3 {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-3xl);
+    font-weight: 500;
+    line-height: var(--line-height-snug);
+    letter-spacing: var(--letter-spacing-tight);
+    color: var(--color-foreground);
+  }
+
+  h4 {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-2xl);
+    font-weight: 500;
+    line-height: var(--line-height-snug);
+    letter-spacing: var(--letter-spacing-tight);
+    color: var(--color-foreground);
+  }
+
+  h5, h6 {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-xl);
+    font-weight: 500;
+    line-height: var(--line-height-snug);
+    letter-spacing: var(--letter-spacing-tight);
+    color: var(--color-foreground);
+  }
+
+  /* Lead paragraph text */
+  .text-lead {
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-relaxed);
+    color: var(--color-muted-foreground);
+  }
+
+  /* Responsive heading overrides */
+  @media (max-width: 809px) {
+    h1 {
+      font-size: var(--font-size-5xl);
+    }
+    h2 {
+      font-size: var(--font-size-4xl);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* ============================================
+   COMPONENT LAYER — Reusable UI components
+   ============================================ */
+@layer components {
+  /* --- Buttons --- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-family: var(--font-sans);
+    font-size: var(--font-size-base);
+    font-weight: 500;
+    line-height: 1;
+    border-radius: var(--radius-full);
+    padding: 0.75rem 1.5rem;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .btn:hover {
+    transform: scale(1.03);
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-primary-foreground);
+  }
+
+  .btn-primary:hover {
+    background-color: #c5f05a;
+  }
+
+  .btn-dark {
+    background-color: var(--color-foreground);
+    color: #fff;
+  }
+
+  .btn-dark:hover {
+    background-color: var(--color-accent);
+  }
+
+  .btn-outline {
+    background-color: transparent;
+    color: var(--color-foreground);
+    border: 1px solid var(--color-border);
+  }
+
+  .btn-outline:hover {
+    background-color: var(--color-secondary);
+  }
+
+  .btn-lg {
+    padding: 1rem 2rem;
+    font-size: var(--font-size-lg);
+  }
+
+  .btn-sm {
+    padding: 0.5rem 1rem;
+    font-size: var(--font-size-sm);
+  }
+
+  /* --- Section containers --- */
+  .section {
+    width: 100%;
+    padding: var(--spacing-section-md) 1rem;
+  }
+
+  .section-lg {
+    padding: var(--spacing-section-lg) 1rem;
+  }
+
+  .section-sm {
+    padding: var(--spacing-section-sm) 1rem;
+  }
+
+  .container-content {
+    width: 100%;
+    max-width: var(--container-2xl);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+
+  @media (max-width: 809px) {
+    .container-content {
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+  }
+
+  /* --- Card component --- */
+  .card {
+    background-color: var(--color-card);
+    color: var(--color-card-foreground);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+  }
+
+  .card-dark {
+    background-color: var(--color-accent);
+    color: var(--color-accent-foreground);
+    border: none;
+  }
+
+  /* --- Badge / pill tag --- */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-family: var(--font-sans);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    line-height: 1;
+    padding: 0.375rem 0.875rem;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-border);
+    color: var(--color-foreground);
+    background-color: transparent;
+  }
+
+  .badge-primary {
+    background-color: var(--color-primary);
+    color: var(--color-primary-foreground);
+    border-color: transparent;
+  }
+}
+
+/* ============================================
+   UTILITY LAYER — One-off helpers
+   ============================================ */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
