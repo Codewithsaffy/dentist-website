@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
+import Script from "next/dist/client/script";
 
 const inter = Inter({
   variable: "--font-sans",
@@ -51,6 +52,12 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${bricolage.variable} h-full antialiased`}
     >
+      <Script 
+  src="https://app.broqly.com/widget.js" 
+  data-widget-key="wk_ee599895bd6043b69e829f9b8b72e598"
+  data-backend-url="https://app.broqly.com"
+  async
+></Script>
       <body className="min-h-full flex flex-col font-sans">
         {children}
       </body>
